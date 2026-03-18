@@ -20,6 +20,7 @@ import android.content.Context
 import androidx.glance.appwidget.updateAll
 import org.koin.core.annotation.Single
 import org.meshtastic.app.widget.LocalStatsWidget
+import org.meshtastic.app.widget.NearbyNodesWidget
 import org.meshtastic.core.repository.AppWidgetUpdater
 
 @Single
@@ -31,6 +32,7 @@ class AndroidAppWidgetUpdater(private val context: Context) : AppWidgetUpdater {
         @Suppress("TooGenericExceptionCaught")
         try {
             LocalStatsWidget().updateAll(context)
+            NearbyNodesWidget().updateAll(context)
         } catch (e: Exception) {
             co.touchlab.kermit.Logger.e(e) { "Failed to update widgets" }
         }

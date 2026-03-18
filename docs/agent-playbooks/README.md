@@ -46,6 +46,7 @@ Quick references:
 ## Playbooks
 
 - `docs/agent-playbooks/common-practices.md` - architecture and coding patterns to mirror.
+- `docs/agent-playbooks/task-execution-runbook.md` - start-here checklist for applying repository rules on every task.
 - `docs/agent-playbooks/di-navigation3-anti-patterns-playbook.md` - DI and Navigation 3 mistakes to avoid.
 - `docs/agent-playbooks/kmp-source-set-bridging-playbook.md` - when to use `expect`/`actual` vs interfaces + app wiring.
 - `docs/agent-playbooks/task-playbooks.md` - step-by-step recipes for common implementation tasks.

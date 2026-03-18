@@ -267,6 +267,17 @@
                 android:resource="@xml/local_stats_widget_info" />
         </receiver>
 
+        <receiver
+            android:name="org.meshtastic.app.widget.NearbyNodesWidgetReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/nearby_nodes_widget_info" />
+        </receiver>
+
         <!-- allow for plugin discovery -->
         <activity
             android:name="com.atakmap.app.component"
