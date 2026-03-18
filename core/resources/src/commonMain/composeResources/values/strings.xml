@@ -1221,6 +1221,8 @@
     <string name="local_stats_heap">Heap</string>
     <string name="local_stats_heap_value">%1$d / %2$d</string>
     <string name="local_stats_updated_at">%1$s</string>
+    <string name="nearby_nodes_widget_empty">No nearby nodes yet</string>
+    <string name="nearby_nodes_widget_empty_hint">Connect to your radio to populate this widget.</string>
     <string name="powered">Powered</string>
     <string name="meshtastic_stats">Meshtastic Stats</string>
     <string name="refresh">Refresh</string>

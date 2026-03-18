@@ -40,6 +40,7 @@ import org.koin.core.context.startKoin
 import org.meshtastic.app.di.AppKoinModule
 import org.meshtastic.app.di.module
 import org.meshtastic.app.widget.LocalStatsWidgetReceiver
+import org.meshtastic.app.widget.NearbyNodesWidgetReceiver
 import org.meshtastic.core.common.ContextServices
 import org.meshtastic.core.database.DatabaseManager
 import org.meshtastic.core.repository.MeshPrefs
@@ -84,6 +85,11 @@ open class MeshUtilApplication :
                                     LocalStatsWidgetReceiver::class,
                                     intSetOf(AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN),
                                 )
+                        GlanceAppWidgetManager(this@MeshUtilApplication)
+                                .setWidgetPreviews(
+                                    NearbyNodesWidgetReceiver::class,
+                                    intSetOf(AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN),
+                                )
                         Logger.i { "setWidgetPreviews result: $result" }
                     } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
                         Logger.e(e) { "Failed to set widget preview" }
@@ -93,10 +99,12 @@ open class MeshUtilApplication :
                 pushPreview()
 
                 val widgetStateProvider: org.meshtastic.app.widget.LocalStatsWidgetStateProvider = get()
+                val nearbyNodesWidgetStateProvider: org.meshtastic.app.widget.NearbyNodesWidgetStateProvider = get()
                 try {
                     // Wait for real data for up to 30 seconds before pushing an updated preview
                     withTimeout(30.seconds) {
                         widgetStateProvider.state.first { it.showContent && it.nodeShortName != null }
+                        nearbyNodesWidgetStateProvider.state.first { it.nodes.isNotEmpty() }
                     }
 
                     Logger.i { "Real node data acquired. Pushing updated widget preview." }
